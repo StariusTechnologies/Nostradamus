@@ -41,7 +41,7 @@ export default class extends LocalizedCommand {
                 ),
                 new TextDisplayBuilder().setContent(topic.text),
                 new TextDisplayBuilder().setContent(
-                    `-# ${t('command:sujet.footer', { amount: topic.postCount })}`,
+                    `-# ${t('commands:sujet.footer', { amount: topic.postCount })}`,
                 ),
             );
 
