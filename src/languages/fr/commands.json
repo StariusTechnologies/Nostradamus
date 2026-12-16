@@ -452,6 +452,7 @@
             "description": "Obtenir un sujet de conversation"
         },
         "title": "{{emoji}} Voici un sujet de discussion",
+        "footer": "Sélectionné {{amount}} fois jusqu'à présent",
         "noTopics": "{{emoji}} Aucun sujet n'est disponible pour le moment."
     },
     "watch": {

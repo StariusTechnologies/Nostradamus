@@ -16,7 +16,7 @@ import type { Topic } from '@prisma/client';
 
 const TOPIC_LOCALE: string = 'fr';
 
-type PickedTopic = Pick<Topic, 'id' | 'text'>;
+type PickedTopic = Pick<Topic, 'id' | 'text' | 'postCount'>;
 
 export default class extends LocalizedCommand {
     public override async chatInputRun(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -40,6 +40,9 @@ export default class extends LocalizedCommand {
                     `## ${t('commands:sujet.title', { emoji: Emojis.RainbowSheep })}`,
                 ),
                 new TextDisplayBuilder().setContent(topic.text),
+                new TextDisplayBuilder().setContent(
+                    `-# ${t('command:sujet.footer', { amount: topic.postCount })}`,
+                ),
             );
 
         await interactionManager.edit({ components: [container] });
@@ -72,7 +75,7 @@ export default class extends LocalizedCommand {
 
         const candidates: PickedTopic[] = await this.container.prisma.topic.findMany({
             where: { locale: TOPIC_LOCALE, postCount: minPostCount },
-            select: { id: true, text: true },
+            select: { id: true, text: true, postCount: true },
         });
 
         if (candidates.length === 0) {
